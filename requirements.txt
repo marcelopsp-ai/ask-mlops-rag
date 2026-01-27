@@ -3,16 +3,19 @@ requests==2.31.0
 beautifulsoup4==4.12.3
 lxml==5.1.0
 
-# ===== ETAPA 2: RAG Pipeline (instalaremos depois) =====
-# langchain==0.1.0
-# openai==1.10.0
-# chromadb==0.4.22
-# tiktoken==0.5.2
+# ===== ETAPA 2: RAG Pipeline (FREE VERSION) =====
+langchain==0.1.20
+langchain-community==0.0.38
+sentence-transformers==2.7.0
+chromadb==0.4.24
+tiktoken==0.6.0
+python-dotenv==1.0.1
+torch==2.2.0
+transformers==4.40.0
 
 # ===== ETAPA 3: API (instalaremos depois) =====
 # fastapi==0.109.0
 # uvicorn[standard]==0.27.0
-# python-dotenv==1.0.1
 # pydantic==2.5.3
 
 # ===== ETAPA 4: Monitoring (instalaremos depois) =====
