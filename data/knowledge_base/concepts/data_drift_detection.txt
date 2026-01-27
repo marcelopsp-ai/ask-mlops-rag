@@ -1,0 +1,47 @@
+# Data Drift Detection
+
+Source: Compiled from multiple sources
+
+## What is Data Drift?
+Data drift occurs when statistical properties of input features change over time.
+
+## Types of Drift
+
+### Feature Drift (Covariate Shift)
+- Distribution of input features changes
+- P(X) changes, P(Y|X) stays constant
+- Example: Customer demographics shift
+
+### Concept Drift
+- Relationship between features and target changes
+- P(Y|X) changes
+- Example: Buying patterns change
+
+### Label Drift
+- Distribution of target variable changes
+- P(Y) changes
+- Example: Fraud patterns evolve
+
+## Detection Methods
+
+### Statistical Tests
+- **Kolmogorov-Smirnov Test**: Compare distributions
+- **Population Stability Index (PSI)**: Measure shift
+- **Chi-Square Test**: For categorical features
+- **Jensen-Shannon Distance**: Distribution similarity
+
+### Example Implementation
+```python
+from scipy.stats import ks_2samp
+
+def detect_drift(baseline, current, threshold=0.05):
+    statistic, p_value = ks_2samp(baseline, current)
+    return p_value < threshold
+```
+
+## Mitigation Strategies
+1. Regular retraining
+2. Online learning
+3. Ensemble models
+4. Robust feature engineering
+5. Monitoring and alerting

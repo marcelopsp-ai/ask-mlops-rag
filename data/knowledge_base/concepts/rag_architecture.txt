@@ -1,0 +1,55 @@
+# RAG (Retrieval-Augmented Generation)
+
+Source: Compiled from multiple sources
+
+## What is RAG?
+RAG enhances LLM responses by retrieving relevant context from external knowledge bases.
+
+## Three-Phase Architecture
+
+### 1. Indexing Phase
+Documents → Chunking → Embedding → Vector Database
+
+**Chunking Strategies:**
+- Fixed-size chunks (512 tokens)
+- Sentence-based splitting
+- Semantic chunking
+- Overlapping chunks
+
+**Embedding Models:**
+- OpenAI embeddings
+- HuggingFace sentence-transformers
+- Custom fine-tuned embeddings
+
+### 2. Retrieval Phase
+Query → Embedding → Similarity Search → Top-K Documents
+
+**Methods:**
+- Semantic search (cosine similarity)
+- Hybrid search (semantic + keyword)
+- Reranking
+
+### 3. Generation Phase
+Query + Retrieved Context → LLM → Response
+
+**Prompt Template:**
+```
+Context: {retrieved_documents}
+Question: {user_question}
+
+Answer based only on provided context.
+```
+
+## Vector Databases
+- Pinecone (managed)
+- Weaviate (open source)
+- ChromaDB (lightweight)
+- FAISS (Facebook AI)
+- Milvus (scalable)
+
+## Production Considerations
+1. Latency: Retrieval adds overhead
+2. Relevance: Top-K might miss answer
+3. Cost: Embedding + LLM calls
+4. Updates: Refresh vector DB
+5. Monitoring: Track retrieval quality

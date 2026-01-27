@@ -1,0 +1,37 @@
+# CI/CD for Machine Learning
+
+Source: Compiled from multiple sources
+
+## Overview
+CI/CD (Continuous Integration/Continuous Deployment) for ML differs from traditional software CI/CD.
+
+### Key Differences
+1. **Data Testing**: Must validate data quality, schema, and distributions
+2. **Model Testing**: Validate model performance, not just code
+3. **Deployment Strategies**: Gradual rollouts (canary, blue-green)
+4. **Monitoring**: Track both system metrics AND model metrics
+
+## Continuous Integration for ML
+- Unit tests for data processing
+- Integration tests for pipelines
+- Model performance tests
+- Data validation tests
+
+## Continuous Deployment for ML
+- Automated model packaging
+- Version control for models AND data
+- Gradual rollout strategies
+- Rollback mechanisms
+
+## Best Practices
+1. Separate training and serving
+2. Automate retraining triggers
+3. Monitor for data drift
+4. Implement feature stores
+5. Track all artifacts
+
+## Common Tools
+- GitHub Actions / GitLab CI
+- Jenkins
+- CircleCI
+- Cloud-specific: AWS CodePipeline, GCP Cloud Build, Azure DevOps

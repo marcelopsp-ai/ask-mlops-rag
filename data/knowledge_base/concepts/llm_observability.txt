@@ -1,0 +1,54 @@
+# LLM Observability
+
+Source: Compiled from multiple sources
+
+## What to Monitor in LLMs
+
+### Performance Metrics
+- Latency (time to first token, total time)
+- Throughput (requests/second)
+- Token usage (input + output)
+
+### Cost Metrics
+- $ per request
+- $ per 1K tokens
+- Daily/monthly spend
+
+### Quality Metrics
+- Response length
+- Confidence scores
+- User feedback
+- Hallucination detection
+
+## Prompt Tracking
+- Debug issues
+- Optimize for cost/quality
+- A/B test variations
+- Audit for safety
+
+## Tools
+
+### LangSmith (LangChain)
+- Trace every LLM call
+- View prompts and responses
+- Latency breakdown
+- Cost tracking
+
+### Weights & Biases
+- Experiment tracking
+- Prompt versioning
+- Performance dashboards
+
+### Arize AI
+- LLM monitoring
+- Drift detection
+- Embedding visualization
+
+## Production Checklist
+□ Log all prompts and responses
+□ Track token usage
+□ Monitor latency (p50, p95, p99)
+□ Set cost alerts
+□ Implement caching
+□ Track user feedback
+□ Version control prompts

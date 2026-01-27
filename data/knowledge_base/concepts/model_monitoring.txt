@@ -1,0 +1,55 @@
+# Model Monitoring in Production
+
+Source: Compiled from multiple sources
+
+## Four Layers of Monitoring
+
+### 1. Infrastructure Layer
+- CPU/GPU utilization
+- Memory usage
+- Disk I/O
+- Network latency
+
+### 2. Model Performance Layer
+- Prediction latency
+- Throughput (requests/second)
+- Error rates
+- Timeout rates
+
+### 3. Data Quality Layer
+- Missing values
+- Out-of-range values
+- Schema violations
+- Feature drift
+
+### 4. Business Metrics Layer
+- Model accuracy (when labels available)
+- Business KPIs
+- User feedback
+- A/B test results
+
+## Key Metrics
+
+### Performance
+- p50, p95, p99 latency
+- Request rate
+- Error rate
+- Success rate
+
+### Model Quality
+- Accuracy/Precision/Recall
+- Prediction distribution
+- Confidence scores
+- Feature importance drift
+
+### Cost
+- API costs
+- Compute costs
+- Storage costs
+
+## Tools
+- Prometheus + Grafana
+- ELK Stack
+- Datadog
+- New Relic
+- Cloud monitoring services

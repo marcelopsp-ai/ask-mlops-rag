@@ -1,0 +1,37 @@
+# Kubernetes for ML Workloads
+
+Source: Compiled from multiple sources
+
+## Core Concepts
+
+### Pods
+- Smallest deployable unit
+- Can contain one or more containers
+- Share network and storage
+
+### Deployments
+- Declarative updates for Pods
+- Rollout and rollback capabilities
+- Scaling (manual or auto)
+
+### Services
+- Expose Pods to network
+- Load balancing
+- Service discovery
+
+### ConfigMaps & Secrets
+- ConfigMaps: Non-sensitive configuration
+- Secrets: Sensitive data (passwords, API keys)
+
+## Kubeflow for ML
+- Pipeline orchestration
+- Notebook servers
+- Model training at scale
+- Model serving with KFServing
+
+## When to Use Kubernetes
+✅ Multi-model serving
+✅ Distributed training
+✅ Complex ML pipelines
+✅ Need for autoscaling
+❌ Simple single-model API

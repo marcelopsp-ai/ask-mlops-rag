@@ -1,0 +1,48 @@
+Source: https://docs.evidentlyai.com/user-guide/tests-and-reports/data-drift
+
+Skip to main content
+Evidently AI - Documentation
+home page
+Search...
+⌘
+K
+Search...
+Navigation
+Page Not Found
+Docs
+Evaluations
+Synthetic data
+Examples
+F.A.Q.
+Changelog
+Old docs
+GitHub
+Community
+Get Started
+What is Evidently?
+Quickstart
+Setup
+Installation
+Evidently Cloud
+Self-hosting
+Evaluation library
+Introduction
+Run an evaluation
+Optimize prompts
+Generate data
+Platform
+Introduction
+Projects
+Datasets
+Tracing
+Evaluations
+Dashboard
+Monitoring
+404
+Page Not Found
+We couldn't find the page. Maybe you were looking for one of these pages below?
+Data Drift
+Data drift
+Customize Data Drift
+⌘
+I
