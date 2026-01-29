@@ -3,7 +3,7 @@ requests==2.31.0
 beautifulsoup4==4.12.3
 lxml==5.1.0
 
-# ===== ETAPA 2: RAG Pipeline (FREE VERSION) =====
+# ===== ETAPA 2: RAG Pipeline =====
 langchain==0.1.20
 langchain-community==0.0.38
 sentence-transformers==2.7.0
@@ -13,16 +13,19 @@ python-dotenv==1.0.1
 torch==2.2.0
 transformers==4.40.0
 
-# ===== ETAPA 3: API (instalaremos depois) =====
+# ===== ETAPA 3: LLM Integration =====
+ollama==0.1.7
+
+# ===== ETAPA 4: API Service (future) =====
 # fastapi==0.109.0
 # uvicorn[standard]==0.27.0
 # pydantic==2.5.3
 
-# ===== ETAPA 4: Monitoring (instalaremos depois) =====
+# ===== ETAPA 5: Monitoring (future) =====
 # prometheus-client==0.19.0
 # scipy==1.12.0
 # pandas==2.2.0
 
-# ===== ETAPA 5: Testing (instalaremos depois) =====
+# ===== ETAPA 6: Testing (future) =====
 # pytest==8.0.0
 # pytest-cov==4.1.0

@@ -1,35 +1,34 @@
 """
 RAG Pipeline - Retrieval-Augmented Q&A System
-Retrieval-based version (no LLM needed for demo)
+NOW WITH LLM GENERATION! 🤖
 """
 
-from typing import List, Dict
+from typing import List, Dict, Optional
 from pathlib import Path
-from src.vector_store import VectorStoreManager
 from langchain.docstore.document import Document
+
+# Import from src when used as module
+import sys
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from src.vector_store import VectorStoreManager
+from src.llm_service import LLMService
 
 
 class AskMLOps:
-    """
-    RAG system for MLOps documentation Q&A
-    Uses retrieval to find relevant context and return sources
-    """
+    """RAG system for MLOps documentation Q&A"""
     
     def __init__(
         self,
         persist_directory: str = "data/chroma_db",
-        top_k: int = 3
+        top_k: int = 3,
+        use_llm: bool = True,
+        llm_model: str = "llama3.2:3b"
     ):
-        """
-        Initialize RAG pipeline
-        
-        Args:
-            persist_directory: Vector store location
-            top_k: Number of documents to retrieve
-        """
         print("🚀 Initializing Ask MLOps RAG System...")
         
         self.top_k = top_k
+        self.use_llm = use_llm
         
         # Load vector store
         self.vs_manager = VectorStoreManager(persist_directory=persist_directory)
@@ -42,36 +41,33 @@ class AskMLOps:
         
         self.vs_manager.load_vectorstore()
         
+        # Initialize LLM if requested
+        self.llm = None
+        if use_llm:
+            try:
+                self.llm = LLMService(model=llm_model)
+                print(f"🤖 LLM enabled: {llm_model}")
+            except Exception as e:
+                print(f"⚠️  LLM initialization failed: {e}")
+                print("📝 Falling back to retrieval-only mode")
+                self.use_llm = False
+        
         print("✅ RAG System ready!")
         print(f"📊 Using top-{top_k} retrieval")
+        if self.use_llm:
+            print(f"🤖 LLM: Enabled ({llm_model})")
+        else:
+            print(f"📝 LLM: Disabled (retrieval-only)")
         print()
     
-    def ask(
-        self,
-        question: str,
-        verbose: bool = True
-    ) -> Dict:
-        """
-        Ask a question and get answer with sources
-        
-        Args:
-            question: User question
-            verbose: Print detailed info
-            
-        Returns:
-            Dict with answer, sources, and metadata
-        """
+    def ask(self, question: str, verbose: bool = True) -> Dict:
         if verbose:
             print(f"❓ Question: {question}")
             print()
         
-        # Retrieve relevant documents
-        results = self.vs_manager.similarity_search_with_score(
-            question,
-            k=self.top_k
-        )
+        # Retrieve
+        results = self.vs_manager.similarity_search_with_score(question, k=self.top_k)
         
-        # Process results
         sources = []
         contexts = []
         
@@ -87,14 +83,23 @@ class AskMLOps:
             sources.append(source_info)
             contexts.append(doc.page_content)
         
-        # Create comprehensive answer from retrieved context
-        answer = self._create_answer(question, contexts, sources)
+        # Generate answer
+        if self.use_llm and self.llm:
+            if verbose:
+                print("🤖 Generating answer with LLM...")
+            context_text = "\n\n---\n\n".join(contexts)
+            answer = self.llm.generate(question, context=context_text)
+            generation_method = "LLM"
+        else:
+            answer = self._create_retrieval_answer(question, contexts, sources)
+            generation_method = "Retrieval"
         
         response = {
             "question": question,
             "answer": answer,
             "sources": sources,
-            "context": "\n\n---\n\n".join(contexts)
+            "context": "\n\n---\n\n".join(contexts),
+            "generation_method": generation_method
         }
         
         if verbose:
@@ -102,58 +107,39 @@ class AskMLOps:
         
         return response
     
-    def _create_answer(
-        self,
-        question: str,
-        contexts: List[str],
-        sources: List[Dict]
-    ) -> str:
-        """
-        Create answer from retrieved contexts
-        
-        For now: returns a formatted version of top contexts
-        TODO: Add LLM generation for natural language answers
-        """
-        # Extract key information from contexts
-        answer_parts = []
-        
-        answer_parts.append(
-            f"Based on the MLOps documentation, here's what I found:\n"
-        )
+    def _create_retrieval_answer(self, question: str, contexts: List[str], sources: List[Dict]) -> str:
+        answer_parts = [f"Based on the MLOps documentation, here's what I found:\n"]
         
         for i, (context, source) in enumerate(zip(contexts, sources), 1):
-            # Get first meaningful paragraph
             paragraphs = [p.strip() for p in context.split('\n\n') if p.strip()]
             first_para = paragraphs[0] if paragraphs else context[:300]
-            
             answer_parts.append(f"{i}. From {source['source']}:")
             answer_parts.append(f"   {first_para[:400]}...\n")
         
         return "\n".join(answer_parts)
     
     def _print_response(self, response: Dict):
-        """Pretty print the response"""
+        generation_icon = "🤖" if response['generation_method'] == "LLM" else "📝"
         
-        print("💡 ANSWER:")
+        print(f"{generation_icon} ANSWER ({response['generation_method']}):")
         print("=" * 60)
         print(response["answer"])
         print()
         
-        print("�� SOURCES:")
+        print("📚 SOURCES:")
         print("=" * 60)
         for source in response["sources"]:
             print(f"{source['rank']}. {source['source']}")
             print(f"   Category: {source['category']}")
             print(f"   Relevance Score: {source['score']:.4f}")
-            print(f"   Preview: {source['preview']}")
             print()
     
     def interactive_mode(self):
-        """
-        Interactive Q&A mode
-        """
+        llm_status = "🤖 LLM Enabled" if self.use_llm else "📝 Retrieval-Only"
+        
         print("="*60)
         print("🤖 ASK MLOPS - Interactive Mode")
+        print(f"Status: {llm_status}")
         print("="*60)
         print("Ask questions about MLOps tools and concepts!")
         print("Type 'quit' or 'exit' to stop.")
@@ -185,23 +171,16 @@ class AskMLOps:
 
 
 if __name__ == "__main__":
-    # Example usage
-    from src.document_loader import KnowledgeBaseLoader
-    from src.text_splitter import MLOpsTextSplitter
-    
-    rag = AskMLOps()
-    
-    # Test questions
-    test_questions = [
-        "What is data drift?",
-        "How do I monitor models in production?",
-        "What is RAG architecture?",
-        "Explain CI/CD for machine learning"
-    ]
-    
-    print("🧪 TESTING WITH EXAMPLE QUESTIONS")
+    print("🧪 TESTING RAG WITH LLM")
     print("="*60)
     print()
+    
+    rag = AskMLOps(use_llm=True)
+    
+    test_questions = [
+        "What is data drift?",
+        "How do I monitor models in production?"
+    ]
     
     for i, question in enumerate(test_questions, 1):
         print(f"\n{'='*60}")
@@ -214,7 +193,7 @@ if __name__ == "__main__":
             input("\nPress Enter to continue...")
     
     print("\n" + "="*60)
-    print("🎉 All tests complete!")
+    print("🎉 Tests complete!")
     print("="*60)
-    print("\nTo use interactive mode, run:")
-    print("  python3 ask_mlops.py")
+    print("\n💡 To use interactive mode:")
+    print("   python3 ask_mlops.py")
