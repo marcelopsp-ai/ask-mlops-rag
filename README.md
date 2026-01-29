@@ -2,10 +2,11 @@
 
 Sistema de perguntas e respostas (Q&A) usando RAG (Retrieval-Augmented Generation) para consultar documentação de ferramentas MLOps. **100% gratuito com LLM local!**
 
-![Status](https://img.shields.io/badge/status-functional-success)
-![Python](https://img.shields.io/badge/python-3.12-blue)
-![Cost](https://img.shields.io/badge/cost-$0%20FREE-brightgreen)
-![LLM](https://img.shields.io/badge/LLM-Ollama%20Local-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/python-3.12-blue)](https://www.python.org/)
+[![Ollama](https://img.shields.io/badge/LLM-Ollama-orange)](https://ollama.com/)
+[![Cost](https://img.shields.io/badge/cost-$0%20FREE-brightgreen)]()
+[![Status](https://img.shields.io/badge/status-functional-success)]()
 
 ## 🎯 Objetivo
 
